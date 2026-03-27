@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="sw">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SmartJanja - Toleo Jipya 2.0</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+    <style>
+        :root {
+            --accent: #10b981; /* Emerald Green */
+            --accent-glow: rgba(16, 185, 129, 0.4);
+            --bg-dark: #020617;
+            --card-bg: rgba(15, 23, 42, 0.8);
+            --frame-bg: rgba(255, 255, 255, 0.03);
+            --border-glass: rgba(255, 255, 255, 0.1);
+        }
+
+        body {
+            margin: 0;
+            padding: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            background-color: var(--bg-dark);
+            background-image: 
+                radial-gradient(circle at 10% 20%, rgba(16, 185, 129, 0.1) 0%, transparent 40%),
+                radial-gradient(circle at 90% 80%, rgba(56, 189, 248, 0.1) 0%, transparent 40%);
+            font-family: 'Inter', 'Segoe UI', Roboto, sans-serif;
+            color: white;
+            overflow: hidden;
+        }
+
+        /* Animated Background Orbs */
+        .orb {
+            position: absolute;
+            border-radius: 50%;
+            filter: blur(120px);
+            z-index: -1;
+            animation: move 20s infinite alternate ease-in-out;
+        }
+        .orb-1 { width: 500px; height: 500px; background: var(--accent-glow); top: -100px; left: -100px; }
+        .orb-2 { width: 400px; height: 400px; background: rgba(56, 189, 248, 0.2); bottom: -100px; right: -100px; animation-delay: -5s; }
+
+        @keyframes move {
+            from { transform: translate(0, 0) scale(1); }
+            to { transform: translate(100px, 50px) scale(1.1); }
+        }
+
+        /* Main Container */
+        .premium-card {
+            width: 95%;
+            max-width: 900px;
+            max-height: 90vh;
+            background: var(--card-bg);
+            backdrop-filter: blur(40px);
+            -webkit-backdrop-filter: blur(40px);
+            border: 1px solid var(--border-glass);
+            border-radius: 40px;
+            padding: 50px;
+            box-shadow: 0 50px 100px rgba(0, 0, 0, 0.8);
+            display: flex;
+            flex-direction: column;
+            animation: fadeIn 1s ease-out;
+            position: relative;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .scroll-box {
+            overflow-y: auto;
+            padding-right: 10px;
+            margin-top: 20px;
+        }
+
+        .scroll-box::-webkit-scrollbar { width: 4px; }
+        .scroll-box::-webkit-scrollbar-thumb { background: var(--accent); border-radius: 10px; }
+
+        /* Header Styling */
+        .badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: rgba(16, 185, 129, 0.1);
+            color: var(--accent);
+            padding: 6px 16px;
+            border-radius: 100px;
+            font-size: 0.75rem;
+            font-weight: 800;
+            border: 1px solid rgba(16, 185, 129, 0.2);
+            margin-bottom: 20px;
+            letter-spacing: 1.5px;
+        }
+
+        .title-h1 {
+            font-size: 3.5rem;
+            font-weight: 900;
+            margin: 0;
+            line-height: 1.1;
+            background: linear-gradient(135deg, #fff 0%, #94a3b8 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .desc-text {
+            color: #94a3b8;
+            font-size: 1.1rem;
+            margin: 15px 0 30px 0;
+            max-width: 600px;
+        }
+
+        /* The Grid Framework */
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 24px;
+        }
+
+        .feat-frame {
+            background: var(--frame-bg);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            border-radius: 30px;
+            padding: 25px;
+            transition: all 0.4s ease;
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+            cursor: pointer;
+            text-decoration: none; /* Inahakikisha hakuna mstari chini ya maandishi */
+        }
+
+        .feat-frame:hover {
+            background: rgba(255, 255, 255, 0.07);
+            border-color: var(--accent);
+            transform: translateY(-5px);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.3);
+        }
+
+        .icon-circle {
+            width: 50px;
+            height: 50px;
+            background: linear-gradient(135deg, rgba(16, 185, 129, 0.2), transparent);
+            border-radius: 15px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            color: var(--accent);
+            font-size: 1.3rem;
+        }
+
+        .feat-frame h3 {
+            margin: 0;
+            font-size: 1.2rem;
+            color: #f8fafc;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .feat-frame p {
+            margin: 0;
+            font-size: 0.95rem;
+            color: #94a3b8;
+            line-height: 1.6;
+        }
+
+        .offline-label {
+            background: var(--accent);
+            color: #000;
+            font-size: 0.6rem;
+            padding: 2px 8px;
+            border-radius: 5px;
+            font-weight: 900;
+        }
+
+        /* Android Specific Highlighting */
+        .android-frame {
+            border: 1px solid rgba(16, 185, 129, 0.4);
+            background: linear-gradient(135deg, rgba(16, 185, 129, 0.08) 0%, transparent 100%);
+        }
+
+        /* Action Footer */
+        .action-bar {
+            margin-top: 40px;
+            display: flex;
+            gap: 15px;
+        }
+
+        .btn-main {
+            flex: 1;
+            padding: 20px;
+            background: var(--accent);
+            color: #020617;
+            border: none;
+            border-radius: 20px;
+            font-size: 1.1rem;
+            font-weight: 800;
+            cursor: pointer;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 12px;
+            transition: 0.3s;
+            text-decoration: none; /* Kwa ajili ya <a> tag */
+        }
+
+        .btn-main:hover {
+            transform: scale(1.02);
+            box-shadow: 0 20px 40px rgba(16, 185, 129, 0.4);
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .features-grid { grid-template-columns: 1fr; }
+            .premium-card { padding: 30px 20px; }
+            .title-h1 { font-size: 2.2rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="orb orb-1"></div>
+    <div class="orb orb-2"></div>
+
+    <div class="premium-card">
+        <div class="header">
+            <div class="badge"><i class="fas fa-check-circle"></i> TOLEO JIPYA 2.0</div>
+            <h1 class="title-h1">SmartJanja Pro</h1>
+            <p class="desc-text">Usimamizi wa biashara uliorahisishwa kwa teknolojia ya kisasa zaidi nchini Tanzania.</p>
+        </div>
+
+        <div class="scroll-box">
+            <div class="features-grid">
+                
+                <!-- Frame 1: Offline -->
+                <div class="feat-frame android-frame">
+                    <div class="icon-circle"><i class="fas fa-plane-slash"></i></div>
+                    <h3>Matumizi Offline <span class="offline-label">BURE</span></h3>
+                    <p>Fanya kazi popote bila kuhitaji bando. Rekodi mauzo na bidhaa zako hata ukiwa sehemu isiyo na mtandao.</p>
+                </div>
+
+                <!-- Frame 2: Android APK -->
+                <div class="feat-frame">
+                    <div class="icon-circle"><i class="fab fa-android"></i></div>
+                    <h3>Mahususi kwa Android</h3>
+                    <p>Programu imetengenezwa kutoa ufanisi wa 100% kwenye simu zote za Android (APK). Ipo tayari sasa.</p>
+                </div>
+
+                <!-- Frame 3: Reports -->
+                <div class="feat-frame">
+                    <div class="icon-circle"><i class="fas fa-chart-pie"></i></div>
+                    <h3>Ripoti za Kisasa</h3>
+                    <p>Pata ripoti za mauzo na faida kwa muonekano wa picha na machati yanayoeleweka kwa urahisi.</p>
+                </div>
+
+                <!-- Frame 4: Cloud Sync -->
+                <div class="feat-frame">
+                    <div class="icon-circle"><i class="fas fa-sync"></i></div>
+                    <h3>Sync Salama</h3>
+                    <p>Mara tu unapopata internet, data zako zinasawazishwa (Backup) kiotomatiki kwenye database yetu salama.</p>
+                </div>
+
+                <!-- Frame 5: PDF/Excel -->
+                <div class="feat-frame">
+                    <div class="icon-circle"><i class="fas fa-file-export"></i></div>
+                    <h3>Export Rahisi</h3>
+                    <p>Tengeneza risiti na ripoti za Excel na PDF kwa ajili ya kutuma kwa wenzako au uhasibu.</p>
+                </div>
+
+                <!-- Frame 6: Design -->
+                <div class="feat-frame">
+                    <div class="icon-circle"><i class="fas fa-tachometer-fast"></i></div>
+                    <h3>Kasi ya 5G</h3>
+                    <p>Mfumo unapakia data kwa kasi ya ajabu, hutakaa ukisubiri "loading" inayochosha.</p>
+                </div>
+
+            </div>
+        </div>
+
+        <div class="action-bar">
+            <!-- Button sasa hivi inaelekeza kwenye link yako -->
+            <a href="https://tmg2004star.github.io/smarter/" class="btn-main">
+                <i class="fas fa-download"></i> Pakua Android APK Sasa
+            </a>
+        </div>
+    </div>
+
+</body>
+</html>
